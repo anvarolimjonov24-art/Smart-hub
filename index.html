@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Hub | FVV</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="hub-container hidden">
+        <div class="top-bar">
+            <div id="user-display" class="user-display-wrapper">
+                <div class="header-avatar" id="header-avatar">?</div>
+                <span id="user-display-name" class="user-name-text">Yuklanmoqda...</span>
+            </div>
+            <a href="tel:101" class="icon-btn fire-alarm" id="top-fire-btn" title="101">
+                <span class="icon">📞</span>
+            </a>
+        </div>
+
+        <div class="header">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M12 8v4"></path>
+                    <path d="M12 16h.01"></path>
+                </svg>
+            </div>
+            <h1 class="title">Smart-Hub</h1>
+            <p class="subtitle-top">O'zbekiston FVV</p>
+            <p class="subtitle-bottom">Favqulodda Vaziyatlar Vazirligi</p>
+        </div>
+
+        <div class="guides-section">
+            <p class="section-label">Favqulodda yo'riqnomalar</p>
+            <div class="guides-grid">
+                <button class="guide-card" data-guide="fire">
+                    <span class="guide-icon">🔥</span>
+                    <span class="guide-name">Yong'in</span>
+                </button>
+                <button class="guide-card" data-guide="earthquake">
+                    <span class="guide-icon">🏠</span>
+                    <span class="guide-name">Zilzila</span>
+                </button>
+                <button class="guide-card" data-guide="flood">
+                    <span class="guide-icon">🌊</span>
+                    <span class="guide-name">Toshqin</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="link-list">
+            <a href="tel:103" class="link-item" id="medical-btn">
+                <span class="icon">🏥</span> Tibbiy yordam nuqtalari
+            </a>
+
+            <a href="#" class="link-item" id="map-btn">
+                <span class="icon">🗺️</span> Eng yaqin qutqaruv nuqtasi
+            </a>
+
+            <a href="tel:112" class="link-item" id="call-112-btn">
+                <span class="icon">📞</span> 112 - Dispetcherlik
+            </a>
+        </div>
+
+        <div class="news-section">
+            <h3 class="section-label">Yangiliklar</h3>
+            <div id="news-container" class="news-container">
+                <!-- Yangiliklar JS orqali qo'shiladi -->
+            </div>
+        </div>
+
+        <div class="status-card" style="margin-bottom: 80px;">
+            <span class="pulse"></span>
+            <span id="status-text">Tizim holati: Barqaror</span>
+        </div>
+    </div>
+
+    <!-- Pastki Panel (Bottom Navigation) -->
+    <div class="bottom-nav">
+        <div class="nav-item" id="nav-home">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Asosiy</span>
+        </div>
+
+        <div class="sos-wrapper">
+            <button id="sos-btn" class="sos-central-btn">SOS</button>
+        </div>
+
+        <div id="profile-btn-nav" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profil</span>
+        </div>
+    </div>
+
+    <!-- Kirish Ekran (Auth) -->
+    <div id="auth-screen" class="auth-overlay hidden">
+        <div class="auth-card">
+            <div class="header">
+                <div class="logo-container">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h2 class="title" style="font-size: 24px;">Smart-Hub</h2>
+                <p class="subtitle-bottom">Tizimga kirish</p>
+            </div>
+            <form id="auth-form" class="auth-form">
+                <div class="input-group">
+                    <input type="text" id="user-name" placeholder="Ismingiz" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="user-surname" placeholder="Familiyangiz" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="user-phone" placeholder="Telefon raqamingiz (+998...)" required>
+                </div>
+                <button type="submit" class="link-item emergency" style="width: 100%; border-radius: 16px;">
+                    Kirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Yo'riqnoma Modali -->
+    <div id="guide-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Sarlavha</h2>
+                <button id="close-modal">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Ma'lumotlar bu yerga joylashadi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profil Modali -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <div class="modal-header-simple">
+                <h2>Profil</h2>
+                <button id="close-profile">&times;</button>
+            </div>
+
+            <div id="profile-view" class="profile-scroll-container">
+                <!-- User Card -->
+                <div class="profile-card profile-user-card">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar-large" id="profile-avatar-large">?</div>
+                        <input type="file" id="profile-upload" accept="image/*" hidden>
+                        <button class="upload-badge-mini"
+                            onclick="document.getElementById('profile-upload').click()">📷</button>
+                    </div>
+                    <div class="profile-user-details">
+                        <div class="details-header">
+                            <h3 id="profile-full-name">FOYDALANUVCHI NOMI</h3>
+                            <button id="edit-profile-btn" class="edit-btn-mini" title="Tahrirlash">✏️</button>
+                        </div>
+                        <p id="profile-phone">+998 00 000 00 00</p>
+                    </div>
+                </div>
+
+                <!-- Menu List -->
+                <div class="profile-card profile-menu-list">
+                    <div class="menu-list-item" id="settings-btn">
+                        <div class="menu-item-left">
+                            <span class="menu-item-icon">⚙️</span>
+                            <span class="menu-item-text">Sozlamalar</span>
+                        </div>
+                        <span class="menu-item-arrow">›</span>
+                    </div>
+                    <div class="menu-list-item" id="privacy-btn">
+                        <div class="menu-item-left">
+                            <span class="menu-item-icon">🔓</span>
+                            <span class="menu-item-text">Maxfiylik siyosati</span>
+                        </div>
+                        <span class="menu-item-arrow">›</span>
+                    </div>
+                    <div class="menu-list-item" id="about-btn">
+                        <div class="menu-item-left">
+                            <span class="menu-item-icon">ℹ️</span>
+                            <span class="menu-item-text">Ilova haqida</span>
+                        </div>
+                        <span class="menu-item-arrow">›</span>
+                    </div>
+                    <div class="menu-list-item" id="share-btn">
+                        <div class="menu-item-left">
+                            <span class="menu-item-icon">🔗</span>
+                            <span class="menu-item-text">Ulashish</span>
+                        </div>
+                    </div>
+                    <div class="menu-list-item delete-item" id="delete-profile-btn">
+                        <div class="menu-item-left">
+                            <span class="menu-item-icon">👤-</span>
+                            <span class="menu-item-text">Profilni o'chirish</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Info -->
+                <div class="profile-footer-info">
+                    <span class="app-version">v: 3.2.1</span>
+                </div>
+
+                <!-- Logout Card -->
+                <div class="profile-card logout-card" id="logout-btn">
+                    <div class="logout-content">
+                        <span class="logout-icon">🚪</span>
+                        <span class="logout-text">Chiqish</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="edit-profile-form" class="auth-form hidden">
+                <div class="input-group">
+                    <input type="text" id="edit-name" placeholder="Ismingiz" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="edit-surname" placeholder="Familiyangiz" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="edit-phone" placeholder="Telefon raqamingiz" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Saqlash</button>
+                    <button type="button" id="cancel-edit" class="cancel-btn">Bekor qilish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
